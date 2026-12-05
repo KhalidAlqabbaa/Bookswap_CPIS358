@@ -1,0 +1,311 @@
+/* BookSwap style sheet */
+
+body {
+    font-family: arial, sans-serif;
+    background-color: #fdf6e3;
+    margin: 0;
+}
+
+header {
+    background-color: #2e5e4e;
+    color: white;
+    padding: 15px;
+}
+
+header h1 {
+    margin: 0;
+    text-shadow: 2px 2px 4px black;
+}
+
+/* drop down menu */
+nav {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 2;
+    width: 8em;
+    background-color: #e6a23c;
+    border: 2px solid #e6a23c;
+    text-align: center;
+    font-weight: bold;
+}
+
+nav ul {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav:hover ul {
+    display: block;
+}
+
+nav ul li {
+    background-color: white;
+    border-top: 2px solid #e6a23c;
+    word-break: break-all;
+}
+
+nav ul li:hover {
+    background-color: #fae3b8;
+}
+
+nav a {
+    color: black;
+    text-decoration: none;
+}
+
+.content {
+    width: 80%;
+    margin-left: 10%;
+}
+
+h2 {
+    color: #2e5e4e;
+}
+
+.box {
+    background-color: white;
+    border: 2px solid #2e5e4e;
+    border-radius: 10px;
+    box-shadow: 4px 4px 8px gray;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+}
+
+.note {
+    color: gray;
+    font-style: italic;
+}
+
+.banner {
+    text-align: center;
+    margin: 20px;
+}
+
+table {
+    width: 100%;
+    border: 2px solid #2e5e4e;
+}
+
+th {
+    background-color: #2e5e4e;
+    color: white;
+}
+
+td {
+    border: 1px solid gray;
+    padding: 5px;
+    text-align: center;
+}
+
+.button {
+    background-color: #2e5e4e;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+/* form fields and messages */
+.field {
+    border: 1px solid gray;
+    padding: 4px;
+}
+
+.error {
+    color: red;
+    font-size: 14px;
+}
+
+/* book of the day */
+.book-day {
+    text-align: center;
+}
+
+.book-day img {
+    border: 2px solid #2e5e4e;
+    box-shadow: 4px 4px 8px gray;
+}
+
+/* links in the menu (Register, Login, Logout) */
+nav form {
+    margin: 0;
+}
+
+nav button {
+    background-color: white;
+    border: none;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* pages made by ASP.NET (books, search, login, register, account) */
+main {
+    background-color: white;
+    border: 2px solid #2e5e4e;
+    border-radius: 10px;
+    box-shadow: 4px 4px 8px gray;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+}
+
+h1, h4, h5 {
+    color: #2e5e4e;
+}
+
+hr {
+    border: 1px solid #e6a23c;
+}
+
+.form-group, .form-floating, .mb-3 {
+    margin-bottom: 12px;
+}
+
+.control-label, .form-label {
+    font-weight: bold;
+}
+
+.form-control {
+    display: block;
+    width: 90%;
+    border: 1px solid gray;
+    border-radius: 5px;
+    padding: 6px;
+    margin-top: 4px;
+}
+
+/* the label of the login and register boxes is shown above the box */
+.form-floating {
+    position: relative;
+    padding-top: 22px;
+}
+
+.form-floating label {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.btn {
+    padding: 8px 15px;
+    border-radius: 5px;
+    border: 2px solid #2e5e4e;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #2e5e4e;
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #e6a23c;
+    border-color: #e6a23c;
+    color: black;
+}
+
+.btn-link {
+    background-color: white;
+    color: #2e5e4e;
+    border: none;
+    text-decoration: underline;
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+    box-shadow: 2px 2px 4px gray;
+}
+
+.text-danger {
+    color: red;
+    font-size: 14px;
+}
+
+.row {
+    width: 100%;
+}
+
+.col-md-4 {
+    width: 50%;
+}
+
+.col-md-6 {
+    width: 50%;
+}
+
+.table {
+    margin-bottom: 15px;
+}
+
+.table td a {
+    color: #2e5e4e;
+    font-weight: bold;
+}
+
+dl {
+    border-left: 5px solid #e6a23c;
+    padding-left: 15px;
+}
+
+dt {
+    font-weight: bold;
+    color: #2e5e4e;
+}
+
+dd {
+    margin-bottom: 8px;
+}
+
+/* account page */
+.card {
+    background-color: #fdf6e3;
+    border: 1px solid #e6a23c;
+    border-radius: 10px;
+    padding: 5px 15px;
+}
+
+.mt-3 {
+    margin-top: 15px;
+    display: inline-block;
+}
+
+.card.mt-3 {
+    display: block;
+}
+
+.mt-5 {
+    margin-top: 10px;
+}
+
+.alert {
+    background-color: #fae3b8;
+    border: 1px solid #e6a23c;
+    padding: 10px;
+}
+
+/* a box with a wrong value gets a red border */
+.input-validation-error {
+    border: 2px solid red;
+}
+
+.btn-danger {
+    background-color: #c0392b;
+    border-color: #c0392b;
+    color: white;
+}
+
+/* boxes inside the main box (home and about pages) */
+main .box {
+    background-color: #fdf6e3;
+    border: 1px solid #e6a23c;
+    box-shadow: none;
+}
+
+/* long cookie values go to the next line */
+.card li {
+    word-break: break-all;
+    font-size: 14px;
+}

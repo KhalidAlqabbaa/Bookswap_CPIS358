@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="description" content="BookSwap: buy and sell used university books">
+    <title>@ViewData["Title"] - BookSwap</title>
+    <link rel="stylesheet" type="text/css" href="~/css/style.css">
+    <style type="text/css">
+        article p { font-size: 18px; }
+        .box table { margin-top: 10px; }
+    </style>
+    <script src="~/js/script.js"></script>
+</head>
+<body>
+
+    <header id="top">
+        <h1>BookSwap</h1>
+        <nav>
+            Menu
+            <ul>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" asp-area="" asp-controller="Books" asp-action="Index">Books</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" asp-area="" asp-controller="Books" asp-action="SearchForm">Search</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="About">About us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Index">User Account</a>
+                </li>
+            </ul>
+            <partial name="_LoginPartial" />
+        </nav>
+    </header>
+
+    <div class="content">
+
+        <div class="banner">
+            <img src="~/images/banner.png" width="600" height="180" alt="BookSwap" usemap="#bookmap">
+            <map name="bookmap">
+                <area shape="rect" coords="440,120,580,165" href="@Url.Action("About", "Home")" alt="About us">
+            </map>
+        </div>
+
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

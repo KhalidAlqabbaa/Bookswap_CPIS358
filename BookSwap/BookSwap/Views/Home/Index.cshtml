@@ -1,0 +1,180 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h2 id="greeting" style="text-align: center;">Welcome to BookSwap!</h2>
+
+<ul>
+    <li><a href="#problem">The problem</a></li>
+    <li><a href="#bookday">Book of the day</a></li>
+    <li><a href="#books">Books for sale</a></li>
+    <li><a href="#sell">Sell a book</a></li>
+</ul>
+
+<section id="problem" class="box">
+    <article>
+        <h2>The problem</h2>
+        <p>University books are expensive. Many students buy a new book for one course and never use it again.</p>
+        <h2>Our solution</h2>
+        <p>BookSwap lets students sell their old books to other students for a lower price.</p>
+        <h3>Benefits</h3>
+        <ol>
+            <li>Save money</li>
+            <li>Sell books you do not need</li>
+            <li>Help other students</li>
+        </ol>
+    </article>
+</section>
+
+<section id="bookday" class="box book-day">
+    <h2>Book of the day</h2>
+    <img id="bookPic" src="~/images/book1.png" width="200" height="240" alt="Book of the day">
+    <h3 id="bookTitle">Database Systems</h3>
+    <p id="bookInfo">Condition: Good - Price: 40 SR</p>
+    <button class="button" onclick="nextBook()">Next book</button>
+</section>
+
+<section id="books" class="box">
+    <h2>Books for sale</h2>
+    <p>
+        <label for="condition">Show books in condition:</label>
+        <select id="condition">
+            <option>All</option>
+            <option>Like new</option>
+            <option>Good</option>
+            <option>Used</option>
+        </select>
+        <button class="button" onclick="filterBooks()">Filter</button>
+    </p>
+    <table>
+        <thead>
+            <tr><th>Book</th><th>Condition</th><th>Price</th></tr>
+        </thead>
+        <tbody id="bookList">
+            <tr id="row1"><td>Database Systems</td><td id="cond1">Good</td><td>40 SR</td></tr>
+            <tr id="row2"><td>Web Programming</td><td id="cond2">Like new</td><td>35 SR</td></tr>
+            <tr id="row3"><td>Computer Networks</td><td id="cond3">Good</td><td>50 SR</td></tr>
+        </tbody>
+    </table>
+    <p id="bookTotal" class="note">Showing 3 of 3 books</p>
+    <p>See all books in the database: <a asp-controller="Books" asp-action="Index">Books</a> or <a asp-controller="Books" asp-action="SearchForm">Search</a></p>
+</section>
+
+<section id="sell" class="box">
+    <h2>Sell a book</h2>
+    <form name="sellForm" onsubmit="return addBook()">
+        <p>
+            <label for="title">Book name:</label>
+            <input type="text" id="title" name="title" class="field" onfocus="highlight(this)" onblur="normal(this)">
+        </p>
+        <p>
+            <label for="bookCondition">Condition:</label>
+            <select id="bookCondition" name="bookCondition">
+                <option>Like new</option>
+                <option>Good</option>
+                <option>Used</option>
+            </select>
+        </p>
+        <p>
+            <label for="price">Price (SR):</label>
+            <input type="number" id="price" name="price" class="field" onfocus="highlight(this)" onblur="normal(this)">
+        </p>
+        <p>
+            <input type="submit" class="button" value="Add book">
+        </p>
+    </form>
+    <p id="sellMessage"></p>
+    <p>To save your book in the database, login and use <a asp-controller="Books" asp-action="Create">Create New</a>.</p>
+    <p class="note">New here? <a asp-area="Identity" asp-page="/Account/Register">Register</a> to create your account.</p>
+</section>
+
+<p><a href="#top">Back to top</a></p>
+
+<script>
+    var bookNumber = 1;
+    var bookCount = 3;
+
+    function nextBook() {
+        var title;
+        var info;
+
+        bookNumber++;
+        if (bookNumber > 3) {
+            bookNumber = 1;
+        }
+
+        switch (bookNumber) {
+            case 1:
+                title = "Database Systems";
+                info = "Condition: Good - Price: 40 SR";
+                break;
+            case 2:
+                title = "Web Programming";
+                info = "Condition: Like new - Price: 35 SR";
+                break;
+            case 3:
+                title = "Computer Networks";
+                info = "Condition: Good - Price: 50 SR";
+                break;
+        }
+
+        document.getElementById("bookPic").src = "/images/book" + bookNumber + ".png";
+        document.getElementById("bookTitle").innerHTML = title;
+        document.getElementById("bookInfo").innerHTML = info;
+    }
+
+    function filterBooks() {
+        var choice = document.getElementById("condition").value;
+        var shown = 0;
+
+        for (var i = 1; i <= bookCount; i++) {
+            var condition = document.getElementById("cond" + i).innerHTML;
+
+            if (choice == "All" || choice == condition) {
+                document.getElementById("row" + i).style.display = "table-row";
+                shown++;
+            } else {
+                document.getElementById("row" + i).style.display = "none";
+            }
+        }
+
+        document.getElementById("bookTotal").innerHTML = "Showing " + shown + " of " + bookCount + " books";
+    }
+
+    function addBook() {
+        var title = document.forms["sellForm"]["title"].value;
+        var condition = document.forms["sellForm"]["bookCondition"].value;
+        var price = document.forms["sellForm"]["price"].value;
+        var message = document.getElementById("sellMessage");
+
+        if (title == "" || price == "") {
+            message.innerHTML = "Please enter the book name and the price";
+            message.style.color = "red";
+            return false;
+        }
+
+        if (parseInt(price) <= 0) {
+            message.innerHTML = "The price must be more than 0";
+            message.style.color = "red";
+            return false;
+        }
+
+        bookCount++;
+        var row = "<tr id='row" + bookCount + "'>";
+        row += "<td>" + title + "</td>";
+        row += "<td id='cond" + bookCount + "'>" + condition + "</td>";
+        row += "<td>" + price + " SR</td></tr>";
+        document.getElementById("bookList").innerHTML += row;
+        document.getElementById("row" + bookCount).style.backgroundColor = "#fae3b8";
+
+        message.innerHTML = title + " was added to the list";
+        message.style.color = "green";
+        document.forms["sellForm"]["title"].value = "";
+        document.forms["sellForm"]["price"].value = "";
+
+        filterBooks();
+        return false;
+    }
+
+    showGreeting();
+</script>
